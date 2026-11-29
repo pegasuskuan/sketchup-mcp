@@ -62,14 +62,24 @@ Once connected, Claude can interact with Sketchup using the following capabiliti
 
 #### Tools
 
-* `get_scene_info` - Gets information about the current Sketchup scene
-* `get_selected_components` - Gets information about currently selected components
-* `create_component` - Create a new component with specified parameters
-* `delete_component` - Remove a component from the scene
-* `transform_component` - Move, rotate, or scale a component
-* `set_material` - Apply materials to components
-* `export_scene` - Export the current scene to various formats
-* `eval_ruby` - Execute arbitrary Ruby code in SketchUp for advanced operations
+| Tool | Description | Available in Python Layer |
+|------|-------------|---------------------------|
+| `get_scene_info` | Gets information about the current Sketchup scene | ✅ |
+| `get_selected_components` | Gets information about currently selected components | ✅ |
+| `create_component` | Create a new component with specified parameters (cube, cylinder, sphere, cone) | ✅ |
+| `delete_component` | Remove a component from the scene | ✅ |
+| `transform_component` | Move, rotate, or scale a component | ✅ |
+| `set_material` | Apply materials to components | ✅ |
+| `export_scene` | Export the current scene to various formats (skp, obj, dae, stl, png, jpg) | ✅ |
+| `eval_ruby` | Execute arbitrary Ruby code in SketchUp for advanced operations | ✅ |
+| `boolean_operation` | Boolean operations (union, difference, intersection) | ❌ Ruby/Node only |
+| `chamfer_edges` | Chamfer edges | ❌ Ruby/Node only |
+| `fillet_edges` | Fillet/round edges | ❌ Ruby/Node only |
+| `create_mortise_tenon` | Create mortise and tenon joints | ❌ Ruby/Node only |
+| `create_dovetail` | Create dovetail joints | ❌ Ruby/Node only |
+| `create_finger_joint` | Create finger joints | ❌ Ruby/Node only |
+
+> **注意**：Python 層 (`uvx sketchup-mcp`) 暫支援 8/13 工具，核心建模功能皆在。完整 13 工具請使用 **Node Bridge + Ruby Plugin**（參考：`ai-company/sketchup-mcp-reference`）。
 
 ### Example Commands
 
