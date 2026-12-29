@@ -1,116 +1,17 @@
-# SketchupMCP - Sketchup Model Context Protocol Integration
+# SketchUp MCP Beginner Pack v2.3.0
 
-SketchupMCP connects Sketchup to Claude AI through the Model Context Protocol (MCP), allowing Claude to directly interact with and control Sketchup. This integration enables prompt-assisted 3D modeling, scene creation, and manipulation in Sketchup.
+讓 AI agent（Claude Desktop / Cursor / Hermes）直接操作 SketchUp 的 MCP 套件，真 mm 單位、DWG 原生匯入，Windows 一鍵安裝。
 
-Big Shoutout to [Blender MCP](https://github.com/ahujasid/blender-mcp) for the inspiration and structure.
+## 安裝
 
-## Features
+1. 下載或 clone 這個 repo
+2. 在 repo 根目錄跑 `.\install.ps1`（複製 Ruby 外掛、檢查 Node、產生客戶端設定）
+3. 照 `Quick-Start.md` 完成設定，`SKILL.md` 是給 AI agent 看的操作說明
 
-* **Two-way communication**: Connect Claude AI to Sketchup through a TCP socket connection
-* **Component manipulation**: Create, modify, delete, and transform components in Sketchup
-* **Material control**: Apply and modify materials and colors
-* **Scene inspection**: Get detailed information about the current Sketchup scene
-* **Selection handling**: Get and manipulate selected components
-* **Ruby code evaluation**: Execute arbitrary Ruby code directly in SketchUp for advanced operations
+## 範圍
 
-## Components
+適合單件建模（家具、零件）與 DWG 底圖工作流。不做整棟建築模型、BIM 或 AI 圖像識別；`transaction_manager.rb` 與 `source_image.rb` 已排入未來版本。
 
-The system consists of two main components:
+## 授權
 
-1. **Sketchup Extension**: A Sketchup extension that creates a TCP server within Sketchup to receive and execute commands
-2. **MCP Server (`sketchup_mcp/server.py`)**: A Python server that implements the Model Context Protocol and connects to the Sketchup extension
-
-## Installation
-
-### Python Packaging
-
-We're using uv so you'll need to ```brew install uv```
-
-### Sketchup Extension
-
-1. Download or build the latest `.rbz` file
-2. In Sketchup, go to Window > Extension Manager
-3. Click "Install Extension" and select the downloaded `.rbz` file
-4. Restart Sketchup
-
-## Usage
-
-### Starting the Connection
-
-1. In Sketchup, go to Extensions > SketchupMCP > Start Server
-2. The server will start on the default port (9876)
-3. Make sure the MCP server is running in your terminal
-
-### Using with Claude
-
-Configure Claude to use the MCP server by adding the following to your Claude configuration:
-
-```json
-    "mcpServers": {
-        "sketchup": {
-            "command": "uvx",
-            "args": [
-                "sketchup-mcp"
-            ]
-        }
-    }
-```
-
-This will pull the [latest from PyPI](https://pypi.org/project/sketchup-mcp/)
-
-Once connected, Claude can interact with Sketchup using the following capabilities:
-
-#### Tools
-
-| Tool | Description | Available in Python Layer |
-|------|-------------|---------------------------|
-| `get_scene_info` | Gets information about the current Sketchup scene | ✅ |
-| `get_selected_components` | Gets information about currently selected components | ✅ |
-| `create_component` | Create a new component with specified parameters (cube, cylinder, sphere, cone) | ✅ |
-| `delete_component` | Remove a component from the scene | ✅ |
-| `transform_component` | Move, rotate, or scale a component | ✅ |
-| `set_material` | Apply materials to components | ✅ |
-| `export_scene` | Export the current scene to various formats (skp, obj, dae, stl, png, jpg) | ✅ |
-| `eval_ruby` | Execute arbitrary Ruby code in SketchUp for advanced operations | ✅ |
-| `boolean_operation` | Boolean operations (union, difference, intersection) | ❌ Ruby/Node only |
-| `chamfer_edges` | Chamfer edges | ❌ Ruby/Node only |
-| `fillet_edges` | Fillet/round edges | ❌ Ruby/Node only |
-| `create_mortise_tenon` | Create mortise and tenon joints | ❌ Ruby/Node only |
-| `create_dovetail` | Create dovetail joints | ❌ Ruby/Node only |
-| `create_finger_joint` | Create finger joints | ❌ Ruby/Node only |
-
-> **注意**：Python 層 (`uvx sketchup-mcp`) 暫支援 8/13 工具，核心建模功能皆在。完整 13 工具請使用 **Node Bridge + Ruby Plugin**（參考：`ai-company/sketchup-mcp-reference`）。
-
-### Example Commands
-
-Here are some examples of what you can ask Claude to do:
-
-* "Create a simple house model with a roof and windows"
-* "Select all components and get their information"
-* "Make the selected component red"
-* "Move the selected component 10 units up"
-* "Export the current scene as a 3D model"
-* "Create a complex arts and crafts cabinet using Ruby code"
-
-## Troubleshooting
-
-* **Connection issues**: Make sure both the Sketchup extension server and the MCP server are running
-* **Command failures**: Check the Ruby Console in Sketchup for error messages
-* **Timeout errors**: Try simplifying your requests or breaking them into smaller steps
-
-## Technical Details
-
-### Communication Protocol
-
-The system uses a simple JSON-based protocol over TCP sockets:
-
-* **Commands** are sent as JSON objects with a `type` and optional `params`
-* **Responses** are JSON objects with a `status` and `result` or `message`
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## License
-
-MIT 
+MIT License，見 `LICENSE`。Portions based on mhyrr/sketchup-mcp (MIT).

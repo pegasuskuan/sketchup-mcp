@@ -1,0 +1,23 @@
+# Hermes MCP 配置範例（YAML 格式）
+# 複製到 %APPDATA%\hermes\config.yaml 的 mcp_servers 段落，
+# 或依你的 Hermes 版本改用 JSON 版：configs/hermes-mcp.json
+#
+# 注意：路徑必須是絕對路徑。不要用 ${workspaceFolder}，
+# Hermes / Claude Desktop 都不會展開該變數，會直接連不上。
+# 下方 REPLACE_WITH_YOUR_BRIDGE_PATH 換成你本機 bridge/mcp-tcp-bridge.js 的真實絕對路徑
+#（由 install.ps1 自動產生，或手動填）。
+
+mcpServers:
+  sketchup:
+    command: node
+    args:
+      - "REPLACE_WITH_YOUR_BRIDGE_PATH/bridge/mcp-tcp-bridge.js"
+    env:
+      SKETCHUP_MCP_HOST: "127.0.0.1"
+      SKETCHUP_MCP_PORT: "9876"
+    disabled: false
+
+# 啟用方式：
+# 1. 先在 SketchUp 裡啟動 MCP Server（Plugins → MCP Server v2.0 → Start Server）
+# 2. Hermes CLI: hermes mcp test sketchup
+# 3. Hermes Desktop: Settings → MCP → 新增上述配置

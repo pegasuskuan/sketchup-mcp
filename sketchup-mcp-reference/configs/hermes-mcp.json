@@ -1,0 +1,1 @@
+{"mcpServers":{"sketchup":{"args":["REPLACE_WITH_YOUR_BRIDGE_PATH/bridge/mcp-tcp-bridge.js"],"command":"node","disabled":false,"env":{"SKETCHUP_MCP_HOST":"127.0.0.1","SKETCHUP_MCP_PORT":"9876"}}}}
